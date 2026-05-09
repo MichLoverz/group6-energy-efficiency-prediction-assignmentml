@@ -123,7 +123,7 @@ st.sidebar.title("🏢 Energy Efficiency ML")
 st.sidebar.markdown("---")
 
 nav_pages = ["Home", "EDA", "Description Page", "Data Preprocessing",
-     "Train Your Model", "Result / Prediction Demo", "Feature Importance"]
+     "Train Your Model", "Result / Prediction Demo", "Feature Importance", "About Us"]
 
 default_index = 0
 if 'nav_target' in st.session_state:
@@ -1217,3 +1217,128 @@ elif page == "Feature Importance":
     Building compactness, height, and glazing properties tend to have
     the strongest impact on energy load prediction.
     """)
+
+
+# ============================================================
+# PAGE: ABOUT US
+# ============================================================
+elif page == "About Us":
+    st.title("👥 About Us")
+    st.markdown("---")
+
+    # Team Banner
+    st.markdown("""
+    <div style="background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%); border-radius: 12px; padding: 2rem; text-align: center; color: white; margin-bottom: 2rem;">
+        <h2 style="color: white; margin-bottom: 0.3rem;">Group 6</h2>
+        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.85);">Machine Learning Assignment — Binus University</p>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Binusian 2028</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Team Members
+    st.subheader("🎓 Team Members")
+
+    members = [
+        {"nim": "2802451541", "name": "Michael Peterson", "icon": "👨‍💻"},
+        {"nim": "2802451655", "name": "Jos Hwen Sim", "icon": "👨‍💻"},
+        {"nim": "2802461832", "name": "Jonathan Kuniardi", "icon": "👨‍💻"},
+        {"nim": "2802450721", "name": "Nicholas Lee", "icon": "👨‍💻"},
+        {"nim": "2802463440", "name": "Kenji Lawrence", "icon": "👨‍💻"},
+    ]
+
+    col1, col2, col3 = st.columns(3)
+    cols = [col1, col2, col3]
+    for i, m in enumerate(members):
+        with cols[i % 3]:
+            st.markdown(f"""
+            <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.2rem; text-align: center; margin-bottom: 1rem;">
+                <div style="font-size: 2rem;">{m['icon']}</div>
+                <div style="font-size: 1rem; font-weight: 600; color: #1E293B; margin-top: 0.3rem;">{m['name']}</div>
+                <div style="font-size: 0.85rem; color: #2563EB; font-weight: 500;">{m['nim']}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    # University Info
+    st.subheader("🏛️ University")
+    col1, col2 = st.columns([1, 2])
+    with col1:
+        st.markdown("""
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem;">🎓</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: #1E293B; margin-top: 0.5rem;">Binus University</div>
+            <div style="font-size: 0.85rem; color: #64748B;">Binusian 2028</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with col2:
+        st.markdown("""
+        | Detail | Info |
+        |--------|------|
+        | **University** | Binus University |
+        | **Program** | Computer Science |
+        | **Batch** | Binusian 2028 |
+        | **Course** | Machine Learning |
+        | **Assignment** | Group Project — Regression |
+        | **Semester** | Even Semester 2025/2026 |
+        """)
+
+    st.markdown("---")
+
+    # Project Info
+    st.subheader("📋 Project Information")
+    st.markdown("""
+    | Item | Detail |
+    |------|--------|
+    | **Project Title** | Energy Efficiency Prediction of Buildings using Machine Learning |
+    | **Type** | Regression (Supervised Learning) |
+    | **Dataset** | UCI ML Repository — Energy Efficiency (ID: 242) |
+    | **Models Used** | Linear Regression, Random Forest, Decision Tree, Gradient Boosting, XGBoost |
+    | **Evaluation Metrics** | MAE, MSE, RMSE, R² Score |
+    | **Framework** | Streamlit (Python) |
+    | **Visualization** | Matplotlib, Seaborn |
+    """)
+
+    st.markdown("---")
+
+    # Tech Stack
+    st.subheader("🛠️ Tech Stack")
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.markdown("""
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; text-align: center;">
+            <div style="font-size: 0.85rem; font-weight: 600; color: #1E293B;">🐍 Python</div>
+            <div style="font-size: 0.75rem; color: #64748B;">Core Language</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with col2:
+        st.markdown("""
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; text-align: center;">
+            <div style="font-size: 0.85rem; font-weight: 600; color: #1E293B;">📊 Streamlit</div>
+            <div style="font-size: 0.75rem; color: #64748B;">Web Framework</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with col3:
+        st.markdown("""
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; text-align: center;">
+            <div style="font-size: 0.85rem; font-weight: 600; color: #1E293B;">🧠 Scikit-learn</div>
+            <div style="font-size: 0.75rem; color: #64748B;">ML Library</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with col4:
+        st.markdown("""
+        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; text-align: center;">
+            <div style="font-size: 0.85rem; font-weight: 600; color: #1E293B;">🚀 XGBoost</div>
+            <div style="font-size: 0.75rem; color: #64748B;">Boosting Library</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    # Footer
+    st.markdown("""
+    <div style="text-align: center; color: #94A3B8; font-size: 0.85rem; padding: 1rem;">
+        © 2026 Group 6 — Binus University | Machine Learning Assignment<br>
+        Built with ❤️ using Python & Streamlit
+    </div>
+    """, unsafe_allow_html=True)
